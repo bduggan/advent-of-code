@@ -40,7 +40,7 @@ while %edges.keys > 0 {
   note "connection " ~ ++$ ~ " is $next";
   %connected{ $next } = True;
   %edges{ $next }:delete;
-  last if ++$ > 9;
+  last if ++$ > (1000 - 2);
 }
 
 my @rows;
@@ -48,5 +48,14 @@ for %connected.keys -> $c {
   @rows.push: $c;
 }
 
-"graph.out".IO.spurt: [ 'graph G { ', @rows, '} ' ].join("\n");
-shell "ccomps graph.out";
+"graph.out".IO.spurt: [ 'graph G { ', |@rows , '} ' ].join("\n");
+my $ok = shell "ccomps graph.out > comps.out";
+
+my @counts;
+for 'comps.out'.IO.slurp.split('subgraph') {
+  push @counts: .comb(/node_<[_0..9]>+/).unique.elems
+}
+
+say [*] @counts.sort.tail(3);
+
+
