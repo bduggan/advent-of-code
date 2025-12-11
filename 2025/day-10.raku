@@ -1,12 +1,12 @@
 #!/usr/bin/env raku
 
-my $input = q:to/X/;
-[.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,7}
-[...#.] (0,2,3,4) (2,3) (0,4) (0,1,2) (1,2,3,4) {7,5,12,7,2}
-[.###.#] (0,1,2,3,4) (0,3,4) (0,1,2,4,5) (1,2) {10,11,11,5,10,5}
-X
-
-my $line = $input.lines[0];
+my $sum;
+for 'input'.IO.lines -> $line {
+  my $min = min-for-line $line;
+  say "min for $line is $min";
+  $sum += $min;
+}
+say "sum is $sum";
 
 sub array-to-binary(@x, $length) {
   my @out;
@@ -29,20 +29,23 @@ sub target-to-binary($t) {
   $word.parse-base(2);
 }
 
-say $line;
+sub min-for-line($line) {
+  my ($target,@buttons) = $line.words;
+  my $joltages = @buttons.pop;
+  my $length = $target.chars - 2;
+  my $t = target-to-binary($target);
+  @buttons .= map: *.comb(/\d+/).map(+*).List;
+  my @b = @buttons.map({ array-to-binary($_, $length) });
 
-my ($target,@buttons) = $line.words;
-my $joltages = @buttons.pop;
-say $target;
-my $length = $target.chars - 2;
-say @buttons.raku;
-my $t = target-to-binary($target);
-@buttons .= map: *.comb(/\d+/).map(+*).List;
-say @buttons.raku;
-my @b = @buttons.map({ array-to-binary($_, $length) });
-say @b.map: *.base(2);
-
-say (@b[0] +^ @b[1] +^ @b[2]).base(2);
-say $t.fmt('%04b');
-#repl;
-say (@b[0] +^ @b[1] +^ @b[2]) == $t;
+  # for 0..3 X, 0..3 X, 0..3 X, 0..3 -> @v {
+  say "buttons {@b}";
+  my $min = Inf;
+  for [X,] (0..3) xx @b.elems -> @v {
+    if ( [+^] (@b >>*>> @v) ) == $t {
+      next if @v.sum > $min;
+      say "found one: " ~ @v ~ " buttons: " ~ (@v.sum);
+      $min min= @v.sum;
+    }
+  }
+  $min;
+}
