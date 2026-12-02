@@ -21,7 +21,7 @@ dist = function(current_pos, num) {
 }
 
 while ( length(inums) > 0 ) {
-  dists = Map( \(x) dist(current_pos = c, num = x) , unique(inums) )
+  dists = Map( \(x) dist(current_pos = c, num = x) , inums )
   max_dist = max(as.numeric(dists))
   i = which( dists == max_dist )[1]
   total_distance <- total_distance + max_dist
