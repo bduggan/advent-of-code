@@ -1,4 +1,4 @@
-l = readLines('input')
+l = readLines('input.real')
 m = matrix(
       sapply(
         strsplit(l,''),
