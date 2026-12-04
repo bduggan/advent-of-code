@@ -7,8 +7,8 @@ for (r in 1:n) {
   for (c in 1:(n-1)) {
     if ( m[r,c] != '#' ) next
 
-    for (u in r:n) {           # u is new row
-      for (t in ( c+1 ):n) {   # t is new col
+    for (u in r:n) {         # u is new row
+      for (t in (c+1):n) {   # t is new col
         if ( m[u,t] != '#' ) next
         dx <- t - c
         dy <- u - r
