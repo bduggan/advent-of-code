@@ -2,29 +2,16 @@
 
 sub has-period(@l, $p) {
   my @pieces = @l.rotor($p, :partial);
-  for 0..^$p -> $i {
-    my @compare = @pieces.map: -> $piece { $piece[$i] }
-    if @compare.grep({ ($_ // '?') ne '?' }).unique > 1 {
-      return False
-    }
+  for ^$p -> $i {
+    my @compare = @pieces»[$i];
+    return False if @compare.grep({ ($_ // '?') ne '?' }).unique > 1;
   }
   return True;
 }
 
-my $sum = 0;
-
-for 'input.real'.IO.lines -> $l  {
-  my @c = $l.comb;
-  my $p = @c.elems;
-  for 1..@c -> $period {
-    if has-period(@c, $period) {
-      $p = $period;
-      last
-    }
-  }
-  note "-> period $p";
-  $sum += $p;
+my $sum = sum
+'inputs-4/input.real'.IO.lines.map: -> $l  {
+   (1..$l.chars).first: { has-period($l.comb, $^period) }
 }
 
 note "sum is $sum";
-
