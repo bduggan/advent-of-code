@@ -10,7 +10,7 @@ sub has-period(@l, $p) {
 }
 
 my $sum = sum
-'inputs-4/input.real'.IO.lines.map: -> $l  {
+'inputs-4/input'.IO.lines.map: -> $l  {
    (1..$l.chars).first: { has-period($l.comb, $^period) }
 }
 

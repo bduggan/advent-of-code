@@ -1,8 +1,8 @@
 has_period = function(l,p) {
-  v = c( l, rep.int('?', p - length(l) %% p ) ) # pad with ?
-  m = matrix( v , nrow = p)
-  r = apply( m, 1, function(f) length( unique(f[f!='?']) ) )
-  r |> max() <= 1
+  c( l, rep.int('?', p - length(l) %% p ) ) |>
+    matrix( nrow = p) |>
+    apply( 1, function(f) length( unique(f[f!='?']) ) ) |>
+    max() <= 1
 }
 
 tot <- 0
